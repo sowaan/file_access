@@ -5,6 +5,7 @@ app_description = "To define file access policies and rights to restrict role ba
 app_email = "amir.baloch@ahwaal.com"
 app_license = "mit"
 
+
 # Apps
 # ------------------
 
@@ -27,7 +28,9 @@ app_license = "mit"
 # include js, css files in header of desk.html
 # app_include_css = "/assets/file_access/css/file_access.css"
 # app_include_js = "/assets/file_access/js/file_access.js"
-
+app_include_js = [
+    "/assets/file_access/js/attachment_controller.js"
+]
 # include js, css files in header of web template
 # web_include_css = "/assets/file_access/css/file_access.css"
 # web_include_js = "/assets/file_access/js/file_access.js"
@@ -43,6 +46,9 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
+# doctype_js = {
+#     "Employee": "public/js/employee.js"
+# }
 # doctype_js = {"doctype" : "public/js/doctype.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -117,6 +123,9 @@ app_license = "mit"
 # -----------
 # Permissions evaluated in scripted ways
 
+permission_query_conditions = {
+    "File": "file_access.permissions.file_permission_query"
+}
 # permission_query_conditions = {
 # 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
 # }
@@ -129,6 +138,9 @@ app_license = "mit"
 # ---------------
 # Override standard doctype classes
 
+override_doctype_class = {
+    "File": "file_access.overrides.file.FileOverride"
+}
 # override_doctype_class = {
 # 	"ToDo": "custom_app.overrides.CustomToDo"
 # }
@@ -136,7 +148,11 @@ app_license = "mit"
 # Document Events
 # ---------------
 # Hook on document methods and events
-
+# doc_events = {
+#     "File": {
+#         "after_insert": "file_access.overrides.file_hooks.on_file_attached"
+#     }
+# }
 # doc_events = {
 # 	"*": {
 # 		"on_update": "method",
@@ -177,6 +193,11 @@ app_license = "mit"
 # override_whitelisted_methods = {
 # 	"frappe.desk.doctype.event.event.get_events": "file_access.event.get_events"
 # }
+override_whitelisted_methods = {
+    "frappe.utils.file_manager.download_file":
+        "file_access.overrides.download.download_file"
+}
+
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,

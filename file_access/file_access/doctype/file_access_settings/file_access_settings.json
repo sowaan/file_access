@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-01-06 15:35:18.237260",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "access_mode",
+  "column_break_tzaa",
+  "always_allow_system_manager",
+  "enforce_private_files",
+  "enabled",
+  "section_break_wxhi",
+  "allowed_roles",
+  "column_break_ynqv",
+  "allowed_doctypes"
+ ],
+ "fields": [
+  {
+   "fieldname": "access_mode",
+   "fieldtype": "Select",
+   "label": "Access Mode",
+   "options": "All\nSelf\nSelf & Roles"
+  },
+  {
+   "default": "0",
+   "fieldname": "always_allow_system_manager",
+   "fieldtype": "Check",
+   "label": "Always Allow System Manager"
+  },
+  {
+   "default": "0",
+   "fieldname": "enforce_private_files",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Enforce Private Fiels"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "allowed_roles",
+   "fieldtype": "Table",
+   "label": "Allowed Roles",
+   "options": "File Access Policy Roles"
+  },
+  {
+   "fieldname": "column_break_tzaa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_wxhi",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_ynqv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allowed_doctypes",
+   "fieldtype": "Table",
+   "label": "Allowed Doctypes",
+   "options": "File Access Doctype"
+  }
+ ],
+ "grid_page_length": 50,
+ "hide_toolbar": 1,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-01-08 18:03:02.835126",
+ "modified_by": "Administrator",
+ "module": "File Access",
+ "name": "File Access Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
