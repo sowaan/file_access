@@ -1,3 +1,19 @@
+Brief:
+------
+File Access Utility is a Frappe/ERPNext extension that enables controlled visibility of document attachments without modifying Frappe core behavior.
+
+By default, Frappe grants access to all attachments if a user has read permission on a document. This utility addresses that limitation by filtering attachment visibility at the UI layer, using supported client scripts and backend APIs, while keeping storage and core permission logic untouched.
+
+The solution is upgrade-safe, configurable via a dedicated DocType, and scoped only to selected doctypes. It is designed to fail open to avoid system disruption and supports role-based, owner-based, and system-manager overrides.
+
+Todo:
+-----
+File Access Utility currently relies on client-side (JavaScript) attachment filtering.
+
+Implement server-side access validation for file downloads to create a more secure file access environment.
+
+Explore approaches such as controlled download APIs, permission hooks, or middleware-style checks while keeping the solution core-safe and upgrade-friendly.
+
 ### File Access
 
 To define file access policies and rights to restrict role based files
